@@ -22,3 +22,17 @@ while jugar:
     numero_secreto = random.randint(rango_min, rango_max)
     intentos = 0
     max_intentos = 5   # límite de intentos
+
+
+
+#parte 3
+if intentos == MAX_intentos and numero != numero_secreto:
+    print("¡Haz perdido!")
+    print("El numero secreto era:", numero_secreto)
+respuesta = input("¿Desea jugar otra vez? (S/N): ").upper()
+
+if respuesta == "N":
+    jugar = False
+elif respuesta != "S":
+    print("Opcion no valida. El juego finalizara.")
+    jugar = False
