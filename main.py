@@ -23,39 +23,28 @@ while jugar:
     intentos = 0
     max_intentos = 5   # límite de intentos
 
-    # ---------- PARTE 2 (Responsable 2): menú y operaciones ----------
-while opcion != 5:
-    print("\n--- MENÚ ---")
-    print("1. Consultar saldo")
-    print("2. Depositar dinero")
-    print("3. Retirar dinero")
-    print("4. Ver historial de movimientos")
-    print("5. Salir")
+   # Responsable 2: ciclo de intentos
 
-    opcion = int(input("Selecciona una opción: "))
+intentos = 0
+adivinado = False
 
-    if opcion == 1:
-        print(f"💵 Tu saldo actual es: ${usuarios[usuario]['saldo']:.2f}")
+while intentos < max_intentos:
+    numero = int(input("Ingrese un numero: "))
+    intentos += 1
 
-    elif opcion == 2:
-        monto = float(input("Ingresa el monto a depositar: "))
-        if monto > 0:
-            usuarios[usuario]["saldo"] += monto
-            usuarios[usuario]["movimientos"].append(f"Depósito: +${monto:.2f}")
-            print(f"✅ Depósito realizado. Nuevo saldo: ${usuarios[usuario]['saldo']:.2f}")
-        else:
-            print("❌ El monto a depositar debe ser mayor que cero.")
+    if numero == numero_secreto:
+        print(f"¡Felicidades! Adivinaste el número secreto en {intentos} intento(s).")
+        adivinado = True
+        break
 
-    elif opcion == 3:
-        monto = float(input("Ingresa el monto a retirar: "))
-        if monto <= 0:
-            print("❌ El monto a retirar debe ser mayor que cero.")
-        elif monto > usuarios[usuario]["saldo"]:
-            print("❌ Saldo insuficiente para realizar el retiro.")
-        else:
-            usuarios[usuario]["saldo"] -= monto
-            usuarios[usuario]["movimientos"].append(f"Retiro: -${monto:.2f}")
-            print(f"✅ Retiro realizado. Nuevo saldo: ${usuarios[usuario]['saldo']:.2f}")
+    elif numero < numero_secreto:
+        print("El número secreto es mayor que el número ingresado.")
+
+    else:
+        print("El número secreto es menor que el número ingresado.")
+
+if not adivinado:
+    print(f"Perdiste. El número secreto era {numero_secreto}.")
 
 
 
