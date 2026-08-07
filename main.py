@@ -23,6 +23,40 @@ while jugar:
     intentos = 0
     max_intentos = 5   # límite de intentos
 
+    # ---------- PARTE 2 (Responsable 2): menú y operaciones ----------
+while opcion != 5:
+    print("\n--- MENÚ ---")
+    print("1. Consultar saldo")
+    print("2. Depositar dinero")
+    print("3. Retirar dinero")
+    print("4. Ver historial de movimientos")
+    print("5. Salir")
+
+    opcion = int(input("Selecciona una opción: "))
+
+    if opcion == 1:
+        print(f"💵 Tu saldo actual es: ${usuarios[usuario]['saldo']:.2f}")
+
+    elif opcion == 2:
+        monto = float(input("Ingresa el monto a depositar: "))
+        if monto > 0:
+            usuarios[usuario]["saldo"] += monto
+            usuarios[usuario]["movimientos"].append(f"Depósito: +${monto:.2f}")
+            print(f"✅ Depósito realizado. Nuevo saldo: ${usuarios[usuario]['saldo']:.2f}")
+        else:
+            print("❌ El monto a depositar debe ser mayor que cero.")
+
+    elif opcion == 3:
+        monto = float(input("Ingresa el monto a retirar: "))
+        if monto <= 0:
+            print("❌ El monto a retirar debe ser mayor que cero.")
+        elif monto > usuarios[usuario]["saldo"]:
+            print("❌ Saldo insuficiente para realizar el retiro.")
+        else:
+            usuarios[usuario]["saldo"] -= monto
+            usuarios[usuario]["movimientos"].append(f"Retiro: -${monto:.2f}")
+            print(f"✅ Retiro realizado. Nuevo saldo: ${usuarios[usuario]['saldo']:.2f}")
+
 
 
 #parte 3
