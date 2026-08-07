@@ -49,13 +49,16 @@ if not adivinado:
 
 
 #parte 3
-if intentos == MAX_intentos and numero != numero_secreto:
-    print("¡Haz perdido!")
-    print("El numero secreto era:", numero_secreto)
-respuesta = input("¿Desea jugar otra vez? (S/N): ").upper()
+respuesta = input("\n¿Desea jugar otra vez? (S/N): ").upper()
 
 if respuesta == "N":
     jugar = False
-elif respuesta != "S":
-    print("Opcion no valida. El juego finalizara.")
+    print("Gracias por jugar. ¡Hasta luego!")
+
+elif respuesta == "S":
+    print("\n¡Vamos a jugar otra vez!")
+
+else:
+    print("\nRespuesta no válida.")
+    print("El juego finalizará.")
     jugar = False
